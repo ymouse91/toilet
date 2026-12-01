@@ -16,7 +16,15 @@
  let reports=[],state=null,filter='easy',worker=null,generationToken=0,generationTimeout=null,asking=false,focusCell=0;
  let settings={patterns:true};
  try{settings.patterns=JSON.parse(localStorage.getItem(SETTINGS))?.patterns!==false;}catch{}
- function fitViewport(){document.documentElement.style.setProperty('--visible-height',`${Math.floor(Math.min(innerHeight,window.visualViewport?.height||innerHeight))}px`);}
+ const header=document.querySelector('.app-header'),headerHome=document.createComment('desktop header');header.before(headerHome);
+ const patternsLabel=document.querySelector('.map-toolbar label'),patternsHome=document.createComment('desktop patterns');patternsLabel.before(patternsHome);
+ function arrangeTabletHeader(){
+  const tablet=matchMedia('(pointer:coarse) and (min-width:900px)').matches;
+  document.body.classList.toggle('tablet-layout',tablet);
+  if(tablet){document.querySelector('.map-panel').prepend(header);header.querySelector('.header-actions').append(patternsLabel);}
+  else{headerHome.after(header);patternsHome.after(patternsLabel);}
+ }
+ function fitViewport(){document.documentElement.style.setProperty('--visible-height',`${Math.floor(Math.min(innerHeight,window.visualViewport?.height||innerHeight))}px`);arrangeTabletHeader();}
  addEventListener('resize',fitViewport);window.visualViewport?.addEventListener('resize',fitViewport);fitViewport();
  const task=()=>state.card.tasks[state.index],search=()=>state.searches[state.index];
  const label=card=>card.reportId?`V${card.reportId}`:'Arvottu vinkkisarja';
