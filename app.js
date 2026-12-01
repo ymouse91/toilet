@@ -10,6 +10,9 @@
  const portalArt='<g fill="none" stroke="#7546a0" stroke-width="2.5"><ellipse rx="10" ry="15"/><ellipse rx="6" ry="10"/></g><path fill="#7546a0" d="M12 7L20 0 12-7V-2H6V2H12ZM-12-7L-20 0-12 7V2H-6V-2H-12Z"/>';
  const droneArt='<g fill="#d42b35" stroke="#fff" stroke-width="3" paint-order="stroke"><path d="M-24-20C-24-50 26-51 26-21C26-7 14 0 7 6C3 10 3 14 3 21H-10C-10 8-8 1 1-6C8-11 13-15 13-22C13-35-11-35-11-20Z"/><circle cx="-3.5" cy="35" r="8"/></g>';
  const droneIcon=`<svg viewBox="-52 -52 104 104" aria-hidden="true">${droneArt}</svg>`;
+ const wrongAnswerText='Ei siinä. Latekin tarkisti.';
+ const correctArt='<path d="M-29 0L-9 22L31-25" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M-29 0L-9 22L31-25" fill="none" stroke="#228345" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
+ const wrongArt='<path d="M-23-23L23 23M23-23L-23 23" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M-23-23L23 23M23-23L-23 23" fill="none" stroke="#d42b35" stroke-width="10" stroke-linecap="round"/>';
  let reports=[],state=null,filter='easy',worker=null,generationToken=0,generationTimeout=null,asking=false,focusCell=0;
  let settings={patterns:true};
  try{settings.patterns=JSON.parse(localStorage.getItem(SETTINGS))?.patterns!==false;}catch{}
@@ -39,7 +42,9 @@
    const labelText=`${coord(c.id)}, ${Game.terrains[card.terrain[c.id]]}${m?', '+Game.markerName(m.s,m.color):''}${blocked?', lentokieltoalue':portal?', tunnelin suuaukko':''}`;
    const interactive=!blocked&&!portal;
    if(c.id===target){
-    overlays.push(`<polygon class="highlight ${s.outcome==='solved'?'found':''} ${s.feedback&&s.phase==='running'?'rejected':''}" points="${points}"/><g class="drone-on-map" transform="translate(${x},${y-2}) scale(.47)">${droneArt}</g>`);
+    const answerStatus=s.outcome==='solved'?'correct':s.phase==='running'&&s.feedback===wrongAnswerText?'wrong':'pending';
+    const answerArt=answerStatus==='correct'?correctArt:answerStatus==='wrong'?wrongArt:droneArt;
+    overlays.push(`<polygon class="highlight ${answerStatus==='correct'?'found':''} ${answerStatus==='wrong'?'rejected':''}" points="${points}"/><g class="drone-on-map" data-answer-status="${answerStatus}" transform="translate(${x},${y-2}) scale(.47)">${answerArt}</g>`);
    }
    if(c.id===s.marker)overlays.push(`<circle class="marker-highlight" cx="${x}" cy="${y-2}" r="24"/>`);
    return `<g class="${interactive?'cell-button':''}" data-cell="${c.id}" ${interactive?`role="button" tabindex="${c.id===focusCell?0:-1}" aria-label="${esc(labelText)}"`:`role="img" aria-label="${esc(labelText)}" aria-disabled="true"`}>
@@ -200,7 +205,7 @@
  $('check').onclick=()=>{
   if(search().phase!=='running'||$('check').disabled)return;
   if(M.correct(state.card,task(),search()))finish('solved');
-  else{search().mistakes++;search().feedback='Ei siinä. Latekin tarkisti.';save();render();}
+  else{search().mistakes++;search().feedback=wrongAnswerText;save();render();}
  };
  $('mode-drone').onclick=()=>{search().mode='drone';save();render();};$('mode-marker').onclick=()=>{search().mode='marker';save();render();};
  $('next').onclick=()=>{

@@ -1,4 +1,4 @@
-const CACHE='toilet-solo-public-0.2.2';
+const CACHE='toilet-solo-public-0.2.3';
 const FILES=["./","index.html","app.js","style.css","model.js","worker.js","manifest.webmanifest","raportit_01-24.json","landmarks.js","rules.js","data.js","levels.js","difficulty.js","generator.js","logo.svg","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon.png","assets/laten-kalusteet.png"];
 const urls=new Set(FILES.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
