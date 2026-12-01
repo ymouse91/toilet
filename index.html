@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fi">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="description" content="Auta Latea löytämään hukkaamansa esineet. Humoristinen päättelypeli PC:lle ja iPadille."><meta name="theme-color" content="#203f38"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Toilet-peli"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <title>Toilet – Late on melkein valmis. v0.2.0</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="./icons/favicon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header class="app-header"><div class="brand"><img class="toilet-logo" src="./logo.svg" alt="TOILET" width="168" height="48"><strong class="brand-name">– Late on melkein valmis. <small class="app-version">v0.2.0</small></strong></div><div class="header-actions"><span id="offline" hidden>Offline</span><button id="library-open">Liisan vinkit</button><button id="help-open" class="icon-button" aria-label="Avaa peliohje">?</button></div></header>
+ <main id="game" hidden>
+  <div class="workspace">
+   <section class="map-panel" aria-label="Etsintäkartta"><div class="map-toolbar"><h1>Lähtöön on enää hetki aikaa. Auta Latea etsimään hukkaamansa esineet.</h1><label><input id="patterns" type="checkbox" checked> Kalustekuvat</label></div><div class="board-scroll"><svg id="board" viewBox="-8 -8 740 530" aria-label="Kartta, 120 heksaruutua"></svg></div><div id="map-legend" class="map-legend"></div><div id="answer-details" hidden><p id="feedback" role="status" aria-live="polite"></p><p id="selection-summary" class="selection-summary"></p></div></section>
+   <section class="search-panel" aria-labelledby="search-title">
+    <nav id="searches" class="searches" aria-label="Valitse etsintä"></nav>
+    <div class="search-heading"><div class="report-meta"><span id="report-name" class="report-id"></span><span id="report-score" class="difficulty-score" aria-label="Koko vinkkisarjan vaikeus"></span><h2 id="search-title">Tavara 1</h2><span id="search-score" class="difficulty-score" aria-label="Valitun etsinnän vaikeus"></span></div><div class="search-context"><p id="search-kind" class="eyebrow" hidden></p><div id="selection-mode" class="selection-mode" role="group" aria-label="Mitä valitset kartalta?" hidden><button id="mode-drone" aria-pressed="true">Tavara</button><button id="mode-marker" aria-pressed="false">× Väärässä paikassa</button></div></div><p id="instruction"></p></div>
+    <div id="messages" class="messages"></div>
+    <div class="search-actions"><div class="primary-actions"><button id="start" class="primary">Aloita etsintä</button><button id="check" class="primary" hidden disabled>Tarkista vastaus</button><button id="next" class="primary" hidden>Seuraava tavara →</button><button id="reveal" class="text-button" hidden>Paljasta ratkaisu</button></div></div>
+   </section>
+  </div>
+ </main>
+ <section id="startup" class="startup" role="status"><div class="spinner" aria-hidden="true"></div><h1>Avataan etsintäkarttaa…</h1><p id="startup-message"></p><button id="reload" hidden>Yritä uudelleen</button></section>
+ <dialog id="library" aria-labelledby="library-title"><div class="dialog-header"><div><p class="eyebrow">KUUSI TAVARAA · YKSI KARTTA</p><h2 id="library-title">Liisan vinkit</h2></div><button data-close class="icon-button" aria-label="Sulje Liisan vinkit">×</button></div><p>Valitse valmis vinkkisarja tai arvo uusi samalla vaikeustasolla.</p><div id="levels" class="levels" role="group" aria-label="Vaikeustaso"></div><div id="report-list" class="report-list"></div><div class="generate-action"><p id="level-description"></p><button id="generate" class="primary">Arvo uusi vinkkisarja</button></div></dialog>
+ <dialog id="help" aria-labelledby="help-title">
+  <div class="dialog-header"><h2 id="help-title">Toilet · peliohje <span class="app-version">v0.2.0</span></h2><button data-close class="icon-button" aria-label="Sulje peliohje">×</button></div>
+  <p>Late on melkein valmis. Hammastahna, saippua, deodorantti, kampa, lääkkeet ja alushousut ovat vain hukassa. Auta löytämään ne ennen lähtöä.</p>
+  <h3>Näin pelaat</h3>
+  <ol><li>Avaa <b>Liisan vinkit</b>, valitse sarja ja paina <b>Aloita etsintä</b>. Onneksi joku muistaa, missä tavarat ovat.</li><li>Päättele kadonneen tavaran ruutu ja napauta siihen punainen kysymysmerkki. Paina <b>Tarkista vastaus</b>. Väärän vastauksen jälkeen voit jatkaa — Latekin joutuu usein katsomaan kahdesti.</li><li>Vaihda etsintää yläreunan painikkeilla. <b>Paljasta ratkaisu</b> auttaa tarvittaessa, mutta silloin löytö kirjataan paljastetuksi.</li></ol>
+  <p>Napauta valintaa uudelleen poistaaksesi sen. Keskeneräinen peli tallentuu tähän selaimeen.</p>
+  <h3>Etsintätyypit</h3>
+  <p><b>1–4:</b> Liisan vinkit pitävät paikkansa. Etsi yksi kadonnut tavara kerrallaan.<br><b>5 · Sähkökatko:</b> yksi esineistä on pudonnut väärään paikkaan. Jätä se vinkkejä seuratessasi huomiotta. Merkitse se ja lääkkeiden paikka eri ruutuihin.<br><b>6 · Muistikatko:</b> Late muistaa kaiken. Yhden asian väärin. Merkitse väärä vinkki ja kalsareiden sijainti.</p>
+  <h3>Kylppärin esineet ja alueet</h3>
+  <div id="help-markers" class="help-markers"></div><div id="help-terrains" class="help-terrains"></div>
+  <p>Tohveleita, kylpyankkoja, vessapaperirullia, pyyheliinoja, jakkaroita ja siivousämpäreitä on kutakin kaksi. Niiden paikat vaihtuvat sarjasta toiseen — Late kutsuu tätä järjestelmäkseen.</p>
+  <p>Esinettä koskevan vinkin pitää toteutua <b>kummallekin samanlaiselle esineelle erikseen</b>. Esimerkiksi ”Jokaiseen tohveliin on enintään 2 askelta” koskee molempia tohveleita. Sähkökatkossa huomiotta jätettyä esinettä ei lasketa mukaan.</p>
+  <p>Alueeseen ja seinään mitataan lähin etäisyys. Seinä tarkoittaa laudan uloimpia heksaruutuja. Kadonnut tavara saa löytyä samasta ruudusta kuin jokin kylppärin esine. Sähkökatkossa lääkkeet ja huomiotta jätettävä esine valitaan kuitenkin eri ruuduista.</p>
+  <p><b>Vieressä</b> tarkoittaa suoraan viereisiä ruutuja. Oma ruutu ei kuulu niihin. Esineen alla oleva alue lasketaan mukaan.</p>
+  <span id="help-block" hidden></span><span id="help-tunnel" hidden></span>
+  <h3>Vinkkien merkinnät</h3>
+  <div class="math-guide"><span><b>≤</b> enintään</span><span><b>≥</b> vähintään</span><span><b>=</b> tasan</span><span><b>&gt;</b> yli</span><span><b>&lt;</b> lähempänä kuin</span><span><b>∈ / ∉</b> on / ei ole alueella</span></div>
+  <p><b>↔</b> Etäisyys on lyhin sallittu reitti askelina. Samassa ruudussa etäisyys on nolla.</p>
+  <p class="small-note">Vinkkisarjan ja tavaran vieressä näkyvät luvut kuvaavat pulman vaikeutta.</p><p id="offline-ready" class="small-note"></p>
+ </dialog>
+ <dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button id="confirm-no">Peruuta</button><button id="confirm-yes" class="primary">Jatka</button></div></dialog>
+ <dialog id="generation" aria-labelledby="generation-title"><div class="spinner" aria-hidden="true"></div><h2 id="generation-title">Arvotaan vinkkisarjaa…</h2><p id="generation-status" role="status" aria-live="polite">Etsitään sopivaa karttaa ja kuutta yksikäsitteistä etsintää.</p><p class="small-note">Arvonta voi kestää hetken.</p><button id="cancel-generation">Peruuta arvonta</button></dialog>
+ <script src="./landmarks.js"></script><script src="./rules.js"></script><script src="./data.js"></script><script src="./levels.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
