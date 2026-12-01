@@ -66,9 +66,12 @@ const CardGenerator=(()=>{
    }
    if(!skull)continue;tasks.push(skull);
    const card=Difficulty.score({...board,tasks,seed:seed>>>0,level,answerScheme:'314160',generationProfile:'toilet'});
+   // Difficulty scoring reorders the first four searches. Validate repetition
+   // against that final play order, including both special searches.
+   if(card.tasks.some((task,i)=>i>0&&task.clueIds.some(id=>card.tasks[i-1].clueIds.includes(id))))continue;
    const total=Math.round(card.score),bounds=[[0,3499],[3500,4299],[4300,4999],[5000,Infinity]][rank];
    if(total<bounds[0]||total>bounds[1])continue;
-   Object.assign(card,{level,version:'toilet-0.1.2',clueQuality:2,attempts:attempt+1});
+   Object.assign(card,{level,version:'toilet-0.2.1',clueQuality:3,attempts:attempt+1});
    return card;
   }
   throw Error('Sopivaa tehtävää ei löytynyt. Kokeile uudelleen.');

@@ -13,10 +13,11 @@ const DroneSoloModel=(()=>{
  }
  function landmarkTerrainAllowed(){return true;}
  function assertReport(card){
-  if(!card||card.clueQuality!==2||JSON.stringify(card.terrain)!==JSON.stringify(Data.terrain)||card.landmarks?.length!==12||!Levels.accepts(card,card.level,'mobile')||card.terrain?.length!==120||card.terrain.some(t=>!Number.isInteger(t)||t<0||t>3)||
+  if(!card||card.clueQuality!==3||JSON.stringify(card.terrain)!==JSON.stringify(Data.terrain)||card.landmarks?.length!==12||!Levels.accepts(card,card.level,'mobile')||card.terrain?.length!==120||card.terrain.some(t=>!Number.isInteger(t)||t<0||t>3)||
    card.tasks.some((t,i)=>(t.kind||'normal')!==['normal','normal','normal','normal','disappearance','skull'][i]||!validTarget(card,t.target)||
     !Array.isArray(t.clueIds)||new Set(t.clueIds).size!==t.clueIds.length||t.clueIds.some(n=>!Number.isInteger(n)||n<1||n>68))||
    new Set(card.landmarks.map(m=>m.id)).size!==card.landmarks.length||new Set(card.tasks.map(t=>t.target)).size!==6)throw Error('Vinkkisarjan tiedot eivät kelpaa peliin.');
+  if(card.tasks.some((t,i)=>i>0&&t.clueIds.some(id=>card.tasks[i-1].clueIds.includes(id))))throw Error('Sama vinkki toistuu peräkkäisissä etsinnöissä.');
   for(const m of card.landmarks){if(!validTarget(card,m.id)||!landmarkTerrainAllowed(card.terrain,m)||![0,1,3].includes(m.s)||![0,1].includes(m.color))throw Error('Virheellinen karttamerkki.');}
   if((card.portals||[]).some(id=>card.terrain[id]===0))throw Error('Tunnelin suuaukko ei saa olla vedessä.');
   for(const shape of [0,1,3])for(const color of [0,1])if(card.landmarks.filter(m=>m.s===shape&&m.color===color).length!==2)throw Error('Objektipari puuttuu.');
