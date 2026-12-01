@@ -88,3 +88,6 @@
 .cell-shape{fill-opacity:0}.patterns-off .cell-shape{fill-opacity:0}
 .brand-name{font-size:clamp(15px,2.1vw,27px);letter-spacing:0;line-height:1.2}.brand-name .app-version{font-size:11px;font-weight:500;white-space:nowrap}.brand{min-width:0}.map-toolbar h1{line-height:1.4}.map-toolbar label{flex-shrink:0}@media(max-width:899px){.brand-name{max-width:440px}}
 .brand{gap:12px}.brand .toilet-logo{width:168px;height:48px;flex-shrink:0}.brand-name{font-size:clamp(14px,1.8vw,24px)}@media(max-width:899px){.brand{gap:8px}.brand .toilet-logo{width:133px;height:38px}.brand-name{font-size:16px}}@media(max-width:540px){.app-header{height:auto;min-height:72px;flex-wrap:wrap;gap:8px}.brand{width:100%;flex-wrap:wrap}.brand-name{font-size:14px}}
+.search-heading .report-meta{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px;row-gap:5px;align-items:center;justify-content:start}
+.report-meta #report-name{grid-row:1;grid-column:1}.report-meta #report-score{grid-row:1;grid-column:2;border:0;padding:0;justify-self:start}
+.report-meta #search-title{grid-row:2;grid-column:1;white-space:normal}.report-meta #search-score{grid-row:2;grid-column:2;justify-self:start}
